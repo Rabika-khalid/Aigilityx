@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIgilityX CISOs Advisor</title>
+<style>
+    body { font-family: sans-serif; margin: 0; background: #f4f4f4; }
+    header { background: #1e1e2f; color: white; padding: 1rem; text-align: center; }
+    #bot-list { padding: 1rem; background: #fff; border-bottom: 1px solid #ccc; }
+    #chat-section { display: flex; flex-direction: column; height: 80vh; padding: 1rem; overflow-y: auto; background: #fafafa; }
+    .message { margin: 0.5rem 0; }
+    .user { font-weight: bold; }
+    #input-section { display: flex; gap: 1rem; padding: 1rem; background: #fff; border-top: 1px solid #ccc; }
+    textarea { width: 100%; padding: 0.5rem; }
+    button, input[type="file"] { padding: 0.5rem 1rem; }
+    #bot-selector { margin-left: 0.5rem; }
+  
+button {
+  background-color: #2e3b55;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background-color: #405172;
+}
+input[type="file"], select {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+}
+.card-section {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+</style>
+</head>
+<body>
+<script>
+  const validPassword = "aigilityx";
+  let entered = false;
+
+  while (!entered) {
+    const input = prompt("Enter password to access AIgilityX App:");
+    if (input === validPassword) {
+      entered = true;
+    } else {
+      alert("Incorrect password. Please try again.");
+    }
+  }
+</script>
+
+<header>
+<h1>AIgilityX CISOs Advisor</h1>
+</header>
+<section class="card-section" id="bot-list">
+<label for="bot-name">New Bot Name: </label>
+<input id="bot-name" placeholder="e.g., CatBot 1" type="text"/>
+<button onclick="createBot()">Create Bot</button>
+<select id="bot-selector" onchange="switchBot(this.value)">
+<option value="">-- Select Bot --</option>
+</select>
+<input accept=".txt,.pdf,.docx" id="file-upload" onchange="handleFileUpload(event)" type="file"/>
+</section>
+<section id="chat-section"></section>
+<section class="card-section" id="input-section">
+<textarea id="user-input" placeholder="Type your question..." rows="2"></textarea>
+<button onclick="sendMessage()">Send</button>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+<script>
+    const bots = {};
+    let currentBot = null;
+    const apiKey = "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";
+
+    function createBot() {
+      const name = document.getElementById("bot-name").value.trim();
+      if (!name || bots[name]) return alert("Invalid or duplicate name.");
+      bots[name] = { fileContent: "", history: [] };
+      const option = document.createElement("option");
+      option.value = option.textContent = name;
+      document.getElementById("bot-selector").appendChild(option);
+      document.getElementById("bot-name").value = "";
+      alert("Bot created: " + name);
+    }
+
+    function switchBot(name) {
+      currentBot = bots[name];
+      document.getElementById("chat-section").innerHTML = "";
+      if (currentBot?.history?.length) {
+        currentBot.history.forEach(msg => addMessage(msg.role, msg.content));
+      }
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file || !currentBot) return alert("Select a bot first.");
+      const reader = new FileReader();
+      if (file.type === "application/pdf") {
+        const fr = new FileReader();
+        fr.onload = async () => {
+          const typedarray = new Uint8Array(fr.result);
+          const pdf = await pdfjsLib.getDocument({ data: typedarray }).promise;
+          let text = "";
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            text += content.items.map(item => item.str).join(" ") + " ";
+          }
+          currentBot.fileContent = text;
+          alert("PDF uploaded.");
+        };
+        fr.readAsArrayBuffer(file);
+      } else if (file.name.endsWith(".docx")) {
+        reader.onload = function(evt) {
+          mammoth.extractRawText({ arrayBuffer: evt.target.result })
+            .then(res => {
+              currentBot.fileContent = res.value;
+              alert("DOCX uploaded.");
+            });
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        reader.onload = function(evt) {
+          currentBot.fileContent = evt.target.result;
+          alert("Text file uploaded.");
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function addMessage(role, content) {
+      const div = document.createElement("div");
+      div.className = "message";
+      div.innerHTML = `<span class="${role}">${role}:</span> ${content}`;
+      document.getElementById("chat-section").appendChild(div);
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("user-input");
+      const message = input.value.trim();
+      if (!message || !currentBot || !apiKey) return alert("Missing message, bot or API key.");
+      addMessage("user", message);
+      currentBot.history.push({ role: "user", content: message });
+      input.value = "";
+
+      const systemPrompt = `You are a cybersecurity advisor for CISOs. Context:
+${currentBot.fileContent.slice(0, 2000)}`;
+      const messages = [
+        { role: "system", content: systemPrompt },
+        ...currentBot.history
+      ];
+
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "gpt-3.5-turbo",
+          messages,
+          temperature: 0.7
+        })
+      });
+
+      const data = await res.json();
+      const reply = data.choices?.[0]?.message?.content || "Error in response.";
+      addMessage("assistant", reply);
+      currentBot.history.push({ role: "assistant", content: reply });
+    }
+  </script>
+</body>
+</html>

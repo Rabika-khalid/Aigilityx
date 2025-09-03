@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AIgilityX CISOs Advisor &amp; Co-Pilot - AI-Powered Cybersecurity Leadership</title>
+    <meta content="The Intelligent AI Assistant for Cybersecurity Leaders. Power your cyber strategy with executive AI-powered guidance built specifically for CISOs, CIOs, and CTOs." name="description"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <style>
+        /* Modern CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Dark Theme Colors */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-indigo: #6366f1;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            
+            /* Light Theme Colors */
+            --light-bg: #ffffff;
+            --light-text: #1e293b;
+            --light-border: #e2e8f0;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+            --gradient-dark: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            --gradient-light: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            --gradient-cyber: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6);
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--gradient-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 2rem; }
+        h4 { font-size: 1.5rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .text-center { text-align: center; }
+        .text-gradient {
+            background: var(--gradient-cyber);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--bg-tertiary);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-blue);
+        }
+
+        .btn-light {
+            background: var(--light-bg);
+            color: var(--light-text);
+            border: 2px solid var(--light-border);
+        }
+
+        .btn-light:hover {
+            background: var(--light-border);
+            transform: translateY(-2px);
+        }
+
+        .btn-cyber {
+            background: var(--gradient-cyber);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--bg-tertiary);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-blue);
+        }
+
+        .card-light {
+            background: var(--light-bg);
+            color: var(--light-text);
+            border: 1px solid var(--light-border);
+        }
+
+        .card-light:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-cyber);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--bg-tertiary);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* API Status Indicator */
+        .api-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .api-status.connected {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .api-status.disconnected {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .api-status.loading {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* Custom GPT Selector */
+        .gpt-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 0.5rem;
+            border: 1px solid var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gpt-selector:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .gpt-selector select {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Enhanced Chat Styles */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--bg-tertiary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chat-header {
+            background: var(--gradient-primary);
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chat-messages {
+            height: 400px;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+            background: var(--bg-tertiary);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            border-top-left-radius: 0.25rem;
+        }
+        
+        .message-content p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-content small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        
+        .message.user .message-content {
+            background: rgba(59, 130, 246, 0.15);
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 0.25rem;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            gap: 0.25rem;
+            padding: 1rem 0;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        /* Error and Loading States */
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--accent-red);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            border-top-color: var(--accent-blue);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 1000px;
+            width: 95%;
+            max-height: 90%;
+            overflow-y: auto;
+            border: 1px solid var(--bg-tertiary);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--bg-tertiary);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Password Modal Styles */
+        .password-modal {
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid var(--bg-tertiary);
+            text-align: center;
+        }
+
+        .password-modal h2 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .password-modal p {
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .password-error {
+            color: var(--accent-red);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        /* Floating Chat Styles */
+        .chat-float-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 1500;
+        }
+
+        .chat-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .chat-float-box {
+            position: fixed;
+            bottom: 5rem;
+            right: 2rem;
+            width: 350px;
+            height: 500px;
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            border: 1px solid var(--bg-tertiary);
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            z-index: 1500;
+        }
+
+        .chat-float-header {
+            background: var(--gradient-primary);
+            padding: 1rem;
+            border-radius: 1rem 1rem 0 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: between;
+        }
+
+        .chat-float-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-float-input {
+            padding: 1rem;
+            border-top: 1px solid var(--bg-tertiary);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-float-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--bg-tertiary);
+            border-radius: 0.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .chat-float-input button {
+            padding: 0.5rem 1rem;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .chat-float-input button:hover {
+            background: var(--accent-indigo);
+        }
+
+        .msg {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .msg.user {
+            background: rgba(59, 130, 246, 0.15);
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .msg.bot {
+            background: var(--bg-tertiary);
+            align-self: flex-start;
+        }
+
+        /* Tab Styles */
+        .tab-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--bg-tertiary);
+            padding-bottom: 1rem;
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--bg-tertiary);
+            border-radius: 0.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab-button.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .tab-button:hover:not(.active) {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        /* File Upload Styles */
+        .file-upload-area {
+            border: 2px dashed var(--bg-tertiary);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .file-list {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 0.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 0.25rem;
+        }
+
+        .file-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .file-remove {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .modal {
+                width: 95%;
+                padding: 1rem;
+            }
+
+            .chat-float-box {
+                width: 300px;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a class="logo" href="#">
+                <div class="logo-icon">🛡️</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 1.2rem;">AIgilityX</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">AI Strategy & Transformation Studio</div>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#chat">AI Chat</a></li>
+            </ul>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div id="apiStatus" class="api-status disconnected">
+                    <i class="fas fa-circle"></i>
+                    <span>API Disconnected</span>
+                </div>
+                <div class="gpt-selector">
+                    <i class="fas fa-robot"></i>
+                    <select id="gptSelector">
+                        <option value="default">Default Assistant</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="openCustomGPTModal()">
+                    <i class="fas fa-cog"></i> Custom GPT
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="padding: 10rem 0 5rem;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.9rem; font-weight: 600; background: rgba(16, 185, 129, 0.2); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3);">
+                            <i class="fas fa-rocket"></i> Enhanced with Real AI APIs
+                        </div>
+                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.9rem; font-weight: 600; background: rgba(245, 158, 11, 0.2); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.3);">
+                            <i class="fas fa-users"></i> Unified Chat System
+                        </div>
+                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.9rem; font-weight: 600; background: rgba(139, 92, 246, 0.2); color: var(--accent-purple); border: 1px solid rgba(139, 92, 246, 0.3);">
+                            <i class="fas fa-database"></i> Database Upload
+                        </div>
+                    </div>
+                    <h1 style="font-size: 3.8rem; margin-bottom: 1.5rem; line-height: 1.1;">
+                        AI-Powered Cybersecurity Leadership for the <span class="text-gradient">Modern CISO</span>
+                    </h1>
+                    <p style="font-size: 1.25rem; margin-bottom: 2rem; color: var(--text-secondary); max-width: 600px;">
+                        Transform your security strategy with an AI co-pilot designed by CISOs, for CISOs. Now with real API integration, custom GPT builder with chat & database upload, and floating chatbot.
+                    </p>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <a class="btn btn-cyber" href="#chat">
+                            <i class="fas fa-bolt"></i> Launch AIgilityX CISOs Advisor
+                        </a>
+                        <button class="btn btn-outline" onclick="openCustomGPTModal()">
+                            <i class="fas fa-cog"></i> Create Custom GPT
+                        </button>
+                    </div>
+                </div>
+                <div style="position: relative; text-align: center;">
+                    <div style="position: relative; background: var(--gradient-cyber); border-radius: 1.5rem; padding: 1.5rem; box-shadow: var(--shadow-lg); overflow: hidden; height: 400px; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 100%; height: 100%; background: var(--bg-secondary); border-radius: 1rem; overflow: hidden; position: relative; box-shadow: var(--shadow-md);">
+                            <div style="background: var(--gradient-primary); padding: 1rem; display: flex; align-items: center; gap: 0.75rem; color: white;">
+                                <i class="fas fa-shield-alt"></i>
+                                <h3>Enhanced Security Dashboard</h3>
+                            </div>
+                            <div style="padding: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 0.75rem; padding: 1rem; height: 120px; display: flex; flex-direction: column; justify-content: center;">
+                                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent-blue);">API Status</h4>
+                                    <p style="font-size: 1.75rem; font-weight: 700; color: white; margin: 0;">Connected</p>
+                                    <div style="display: flex; align-items: center; gap: 0.25rem; font-size: 0.9rem; margin-top: 0.5rem; color: var(--accent-green);">
+                                        <i class="fas fa-arrow-up"></i> Real-time responses
+                                    </div>
+                                </div>
+                                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 0.75rem; padding: 1rem; height: 120px; display: flex; flex-direction: column; justify-content: center;">
+                                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--accent-blue);">Custom GPTs</h4>
+                                    <p style="font-size: 1.75rem; font-weight: 700; color: white; margin: 0;">Active</p>
+                                    <div style="display: flex; align-items: center; gap: 0.25rem; font-size: 0.9rem; margin-top: 0.5rem; color: var(--accent-green);">
+                                        <i class="fas fa-arrow-up"></i> Chat & Upload Ready
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section class="section" id="chat" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>AI-Powered Cybersecurity Advisor</h2>
+                <p>Experience real-time AI conversations with integrated API support and custom GPT functionality</p>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <div class="chat-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 id="chatTitle">AIgilityX CISOs Advisor</h3>
+                            <p style="margin: 0; opacity: 0.8; font-size: 0.9rem;" id="chatSubtitle">Cybersecurity Leadership Assistant</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <button class="btn btn-outline" onclick="clearChat()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                        <button class="btn btn-outline" onclick="openApiSettings()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-cog"></i> API
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Welcome to AIgilityX CISOs Advisor! I'm your AI-powered cybersecurity leadership assistant.</p>
+                            <p>I can help you with:</p>
+                            <ul>
+                                <li>Strategic cybersecurity planning</li>
+                                <li>Risk assessment and compliance</li>
+                                <li>Executive reporting and communication</li>
+                                <li>Threat analysis and incident response</li>
+                            </ul>
+                            <p>To get started, please configure your API settings using the API button above, or create a custom GPT for specialized assistance.</p>
+                            <small>Just now</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="typingIndicator" class="typing-indicator" style="display: none; padding: 1rem 1.5rem;">
+                    <div class="message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div style="display: flex; gap: 0.25rem;">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="padding: 1rem; background: var(--bg-tertiary); display: flex; gap: 0.5rem; align-items: center;">
+                    <input 
+                        id="chatInput" 
+                        type="text" 
+                        placeholder="Ask about cybersecurity strategy, compliance, or risk management..." 
+                        style="flex: 1; background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--bg-tertiary); border-radius: 20px; padding: 0.75rem 1.25rem; font-size: 1rem; outline: none; transition: all 0.3s ease;"
+                        onkeypress="handleChatKeyPress(event)"
+                        onfocus="this.style.borderColor = 'var(--accent-blue)'; this.style.boxShadow = '0 0 0 2px rgba(59, 130, 246, 0.2)'"
+                        onblur="this.style.borderColor = 'var(--bg-tertiary)'; this.style.boxShadow = 'none'"
+                    />
+                    <button 
+                        id="sendButton"
+                        onclick="sendMessage()" 
+                        style="background: var(--accent-blue); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;"
+                        onmouseover="this.style.background = 'var(--accent-indigo)'; this.style.transform = 'scale(1.05)'"
+                        onmouseout="this.style.background = 'var(--accent-blue)'; this.style.transform = 'scale(1)'"
+                    >
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Chat Button -->
+    <button class="chat-float-btn" onclick="toggleFloatingChat()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Floating Chat Box -->
+    <div id="floatingChatBox" class="chat-float-box">
+        <div class="chat-float-header">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-robot"></i>
+                <span id="floatChatTitle">Quick Chat</span>
+            </div>
+            <button onclick="toggleFloatingChat()" style="background: none; border: none; color: white; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="floatMessages" class="chat-float-messages">
+            <div class="msg bot">
+                Hi! I'm your floating AI assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-float-input">
+            <input id="floatInput" type="text" placeholder="Type your message..." onkeypress="handleFloatKey(event)">
+            <button onclick="sendFloatingMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Password Protection Modal -->
+    <div id="passwordModal" class="modal-overlay" style="display: none;">
+        <div class="password-modal">
+            <h2><i class="fas fa-lock"></i> Access Required</h2>
+            <p>Please enter the password to access the Custom GPT Builder</p>
+            <div class="form-group">
+                <input id="passwordInput" type="password" class="form-input" placeholder="Enter password..." onkeypress="handlePasswordKey(event)">
+                <div id="passwordError" class="password-error">Incorrect password. Please try again.</div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-outline" onclick="closePasswordModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="checkPassword()">
+                    <i class="fas fa-unlock"></i> Access
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom GPT Builder Modal -->
+    <div id="customGPTModal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Custom GPT Builder</h2>
+                <button class="modal-close" onclick="closeCustomGPTModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="customGPTContent">
+                <!-- Content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div id="apiSettingsModal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>API Configuration</h2>
+                <button class="modal-close" onclick="closeApiSettings()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">AI Provider</label>
+                <select id="apiProvider" class="form-select" onchange="updateApiProvider()">
+                    <option value="openai">OpenAI</option>
+                    <option value="anthropic">Anthropic</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">API Key</label>
+                <input id="apiKey" type="password" class="form-input" placeholder="Enter your API key...">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Model</label>
+                <select id="apiModel" class="form-select">
+                    <option value="gpt-4">GPT-4</option>
+                    <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                </select>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-outline" onclick="closeApiSettings()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveApiSettings()">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced JavaScript with Real API Integration -->
+    <script>
+        // Core Application Classes
+        class APIManager {
+            constructor() {
+                this.providers = {
+                    openai: {
+                        baseUrl: 'https://api.openai.com/v1',
+                        models: ['gpt-4', 'gpt-3.5-turbo', 'gpt-4-turbo'],
+                        apiKey: null
+                    },
+                    anthropic: {
+                        baseUrl: 'https://api.anthropic.com/v1',
+                        models: ['claude-3-opus-20240229', 'claude-3-sonnet-20240229'],
+                        apiKey: null
+                    }
+                };
+                this.currentProvider = 'openai';
+                this.currentModel = 'gpt-4';
+                this.customGPTs = new Map();
+                this.loadConfiguration();
+            }
+
+            setApiKey(provider, key) {
+                this.providers[provider].apiKey = key;
+                this.saveConfiguration();
+                this.updateStatus();
+            }
+
+            setProvider(provider) {
+                this.currentProvider = provider;
+                this.saveConfiguration();
+                this.updateStatus();
+            }
+
+            setModel(model) {
+                this.currentModel = model;
+                this.saveConfiguration();
+            }
+
+            async sendMessage(message, customGPTId = null) {
+                const provider = this.providers[this.currentProvider];
+                if (!provider.apiKey) {
+                    throw new Error('API key not configured. Please set up your API key in settings.');
+                }
+
+                let systemPrompt = "You are AIgilityX CISOs Advisor, an expert AI assistant specialized in cybersecurity leadership, strategy, and executive guidance. Provide detailed, actionable advice for CISOs, CIOs, and CTOs.";
+                
+                if (customGPTId && this.customGPTs.has(customGPTId)) {
+                    const customGPT = this.customGPTs.get(customGPTId);
+                    systemPrompt = customGPT.instructions || systemPrompt;
+                }
+
+                try {
+                    if (this.currentProvider === 'openai') {
+                        return await this.sendOpenAIMessage(message, systemPrompt);
+                    } else if (this.currentProvider === 'anthropic') {
+                        return await this.sendAnthropicMessage(message, systemPrompt);
+                    }
+                } catch (error) {
+                    console.error('API Error:', error);
+                    throw error;
+                }
+            }
+
+            async sendOpenAIMessage(message, systemPrompt) {
+                const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${this.providers.openai.apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: this.currentModel,
+                        messages: [
+                            { role: 'system', content: systemPrompt },
+                            { role: 'user', content: message }
+                        ],
+                        max_tokens: 1000,
+                        temperature: 0.7
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error?.message || 'API request failed');
+                }
+
+                const data = await response.json();
+                return data.choices[0].message.content;
+            }
+
+            async sendAnthropicMessage(message, systemPrompt) {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': this.providers.anthropic.apiKey,
+                        'anthropic-version': '2023-06-01'
+                    },
+                    body: JSON.stringify({
+                        model: this.currentModel,
+                        max_tokens: 1000,
+                        system: systemPrompt,
+                        messages: [
+                            { role: 'user', content: message }
+                        ]
+                    })
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error?.message || 'API request failed');
+                }
+
+                const data = await response.json();
+                return data.content[0].text;
+            }
+
+            createCustomGPT(config) {
+                const id = 'gpt_' + Date.now();
+                this.customGPTs.set(id, {
+                    id,
+                    name: config.name,
+                    description: config.description,
+                    instructions: config.instructions,
+                    files: config.files || [],
+                    created: new Date().toISOString()
+                });
+                this.saveConfiguration();
+                this.updateGPTSelector();
+                return id;
+            }
+
+            getCustomGPT(id) {
+                return this.customGPTs.get(id);
+            }
+
+            deleteCustomGPT(id) {
+                this.customGPTs.delete(id);
+                this.saveConfiguration();
+                this.updateGPTSelector();
+            }
+
+            updateStatus() {
+                const statusElement = document.getElementById('apiStatus');
+                const provider = this.providers[this.currentProvider];
+                
+                if (provider.apiKey) {
+                    statusElement.className = 'api-status connected';
+                    statusElement.innerHTML = '<i class="fas fa-circle"></i><span>API Connected</span>';
+                } else {
+                    statusElement.className = 'api-status disconnected';
+                    statusElement.innerHTML = '<i class="fas fa-circle"></i><span>API Disconnected</span>';
+                }
+            }
+
+            updateGPTSelector() {
+                const selector = document.getElementById('gptSelector');
+                selector.innerHTML = '<option value="default">Default Assistant</option>';
+                
+                for (const [id, gpt] of this.customGPTs) {
+                    const option = document.createElement('option');
+                    option.value = id;
+                    option.textContent = gpt.name;
+                    selector.appendChild(option);
+                }
+            }
+
+            saveConfiguration() {
+                const config = {
+                    currentProvider: this.currentProvider,
+                    currentModel: this.currentModel,
+                    providers: {},
+                    customGPTs: Array.from(this.customGPTs.entries())
+                };
+
+                // Only save API keys if they exist (for security)
+                for (const [name, provider] of Object.entries(this.providers)) {
+                    config.providers[name] = {
+                        ...provider,
+                        apiKey: provider.apiKey ? '***SAVED***' : null
+                    };
+                }
+
+                localStorage.setItem('aigilityx_config', JSON.stringify(config));
+                
+                // Save API keys separately with basic encoding
+                const apiKeys = {};
+                for (const [name, provider] of Object.entries(this.providers)) {
+                    if (provider.apiKey) {
+                        apiKeys[name] = btoa(provider.apiKey);
+                    }
+                }
+                localStorage.setItem('aigilityx_keys', JSON.stringify(apiKeys));
+            }
+
+            loadConfiguration() {
+                try {
+                    const config = JSON.parse(localStorage.getItem('aigilityx_config') || '{}');
+                    const keys = JSON.parse(localStorage.getItem('aigilityx_keys') || '{}');
+
+                    if (config.currentProvider) {
+                        this.currentProvider = config.currentProvider;
+                    }
+                    if (config.currentModel) {
+                        this.currentModel = config.currentModel;
+                    }
+                    if (config.customGPTs) {
+                        this.customGPTs = new Map(config.customGPTs);
+                    }
+
+                    // Load API keys
+                    for (const [name, encodedKey] of Object.entries(keys)) {
+                        if (this.providers[name]) {
+                            this.providers[name].apiKey = atob(encodedKey);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Failed to load configuration:', error);
+                }
+            }
+        }
+
+        class ChatManager {
+            constructor(apiManager) {
+                this.apiManager = apiManager;
+                this.conversations = new Map();
+                this.activeConversation = 'main';
+                this.currentGPT = 'default';
+                this.initializeConversation('main');
+                this.initializeConversation('float');
+            }
+
+            initializeConversation(id) {
+                if (!this.conversations.has(id)) {
+                    this.conversations.set(id, {
+                        id,
+                        messages: [],
+                        created: new Date().toISOString()
+                    });
+                }
+            }
+
+            async sendMessage(message, conversationId = 'main') {
+                this.initializeConversation(conversationId);
+                const conversation = this.conversations.get(conversationId);
+                
+                // Add user message
+                const userMessage = {
+                    role: 'user',
+                    content: message,
+                    timestamp: new Date().toISOString()
+                };
+                conversation.messages.push(userMessage);
+
+                try {
+                    // Send to API
+                    const customGPTId = this.currentGPT !== 'default' ? this.currentGPT : null;
+                    const response = await this.apiManager.sendMessage(message, customGPTId);
+                    
+                    // Add AI response
+                    const aiMessage = {
+                        role: 'assistant',
+                        content: response,
+                        timestamp: new Date().toISOString()
+                    };
+                    conversation.messages.push(aiMessage);
+
+                    return response;
+                } catch (error) {
+                    // Add error message
+                    const errorMessage = {
+                        role: 'error',
+                        content: error.message,
+                        timestamp: new Date().toISOString()
+                    };
+                    conversation.messages.push(errorMessage);
+                    throw error;
+                }
+            }
+
+            switchGPT(gptId) {
+                this.currentGPT = gptId;
+                this.updateChatHeaders();
+            }
+
+            updateChatHeaders() {
+                const titleElement = document.getElementById('chatTitle');
+                const subtitleElement = document.getElementById('chatSubtitle');
+                const floatTitleElement = document.getElementById('floatChatTitle');
+                
+                if (this.currentGPT === 'default') {
+                    titleElement.textContent = 'AIgilityX CISOs Advisor';
+                    subtitleElement.textContent = 'Cybersecurity Leadership Assistant';
+                    floatTitleElement.textContent = 'Quick Chat';
+                } else {
+                    const customGPT = this.apiManager.getCustomGPT(this.currentGPT);
+                    if (customGPT) {
+                        titleElement.textContent = customGPT.name;
+                        subtitleElement.textContent = customGPT.description || 'Custom AI Assistant';
+                        floatTitleElement.textContent = customGPT.name;
+                    }
+                }
+            }
+
+            clearConversation(conversationId = 'main') {
+                this.conversations.delete(conversationId);
+                this.initializeConversation(conversationId);
+            }
+
+            getConversationHistory(conversationId = 'main') {
+                const conversation = this.conversations.get(conversationId);
+                return conversation ? conversation.messages : [];
+            }
+        }
+
+        // Initialize Application
+        const apiManager = new APIManager();
+        const chatManager = new ChatManager(apiManager);
+
+        // Password Protection
+        const CUSTOM_GPT_PASSWORD = "agilityx";
+
+        function openCustomGPTModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.getElementById('passwordInput').focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordError').style.display = 'none';
+        }
+
+        function handlePasswordKey(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        }
+
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordError = document.getElementById('passwordError');
+            
+            if (passwordInput.value === CUSTOM_GPT_PASSWORD) {
+                closePasswordModal();
+                showCustomGPTBuilder();
+            } else {
+                passwordError.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        function showCustomGPTBuilder() {
+            const modal = document.getElementById('customGPTModal');
+            const content = document.getElementById('customGPTContent');
+            
+            content.innerHTML = `
+                <div class="tab-container">
+                    <button class="tab-button active" onclick="showCreateGPTTab()">Create GPT</button>
+                    <button class="tab-button" onclick="showChatTab()">Chat</button>
+                    <button class="tab-button" onclick="showUploadTab()">Database Upload</button>
+                    <button class="tab-button" onclick="showManageGPTTab()">Manage GPTs</button>
+                </div>
+                <div id="gptTabContent">
+                    <!-- Tab content will be loaded here -->
+                </div>
+            `;
+            
+            showCreateGPTTab();
+            modal.style.display = 'flex';
+        }
+
+        function closeCustomGPTModal() {
+            document.getElementById('customGPTModal').style.display = 'none';
+        }
+
+        // Tab Management
+        function setActiveTab(activeButton) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            activeButton.classList.add('active');
+        }
+
+        function showCreateGPTTab() {
+            setActiveTab(event?.target || document.querySelector('.tab-button'));
+            const content = document.getElementById('gptTabContent');
+            content.innerHTML = `
+                <div class="form-group">
+                    <label class="form-label">GPT Name</label>
+                    <input id="gptName" type="text" class="form-input" placeholder="e.g., Cybersecurity Expert">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <input id="gptDescription" type="text" class="form-input" placeholder="Brief description of your GPT">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Instructions</label>
+                    <textarea id="gptInstructions" class="form-textarea" placeholder="Detailed instructions for how your GPT should behave..." rows="6"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="btn btn-outline" onclick="closeCustomGPTModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="createCustomGPT()">
+                        <i class="fas fa-plus"></i> Create GPT
+                    </button>
+                </div>
+            `;
+        }
+
+        function showChatTab() {
+            setActiveTab(event.target);
+            const content = document.getElementById('gptTabContent');
+            content.innerHTML = `
+                <div style="background: var(--bg-primary); border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Test Your Custom GPT</h4>
+                    <div id="builderChatMessages" style="height: 300px; overflow-y: auto; background: var(--bg-secondary); border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem;">
+                            <p style="margin: 0; color: var(--text-secondary);">Select a custom GPT to start testing, or create one first.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <select id="testGPTSelector" class="form-select" style="flex: 0 0 200px;" onchange="selectTestGPT()">
+                            <option value="">Select GPT to test</option>
+                        </select>
+                        <input id="builderChatInput" type="text" class="form-input" placeholder="Type your test message..." onkeypress="handleBuilderChatKey(event)" style="flex: 1;">
+                        <button class="btn btn-primary" onclick="sendBuilderMessage()" style="padding: 0.75rem;">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            updateTestGPTSelector();
+        }
+
+        function showUploadTab() {
+            setActiveTab(event.target);
+            const content = document.getElementById('gptTabContent');
+            content.innerHTML = `
+                <div class="form-group">
+                    <label class="form-label">Select Custom GPT</label>
+                    <select id="uploadGPTSelector" class="form-select">
+                        <option value="">Select a GPT to upload data to</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Upload Database/Documents</label>
+                    <div class="file-upload-area" onclick="document.getElementById('fileInput').click()" ondrop="handleFileDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+                        <p style="margin: 0; color: var(--text-secondary);">Click to upload or drag and drop files here</p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--text-muted);">Supports: PDF, TXT, CSV, JSON, DOCX</p>
+                    </div>
+                    <input id="fileInput" type="file" multiple accept=".pdf,.txt,.csv,.json,.docx" style="display: none;" onchange="handleFileSelect(event)">
+                </div>
+                
+                <div id="fileList" class="file-list" style="display: none;">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Selected Files:</h4>
+                    <div id="fileItems"></div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+                    <button class="btn btn-outline" onclick="clearFileList()">Clear Files</button>
+                    <button class="btn btn-primary" onclick="uploadFiles()" id="uploadButton" disabled>
+                        <i class="fas fa-upload"></i> Upload to GPT
+                    </button>
+                </div>
+            `;
+            updateUploadGPTSelector();
+        }
+
+        function showManageGPTTab() {
+            setActiveTab(event.target);
+            const content = document.getElementById('gptTabContent');
+            let gptList = '<p style="color: var(--text-muted);">No custom GPTs created yet.</p>';
+            
+            if (apiManager.customGPTs.size > 0) {
+                gptList = '<div style="display: flex; flex-direction: column; gap: 1rem;">';
+                for (const [id, gpt] of apiManager.customGPTs) {
+                    const fileCount = gpt.files ? gpt.files.length : 0;
+                    gptList += `
+                        <div style="padding: 1.5rem; border: 1px solid var(--bg-tertiary); border-radius: 0.5rem; background: var(--bg-primary);">
+                            <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 1rem;">
+                                <div style="flex: 1;">
+                                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">${gpt.name}</h4>
+                                    <p style="color: var(--text-muted); margin: 0.5rem 0; font-size: 0.9rem;">${gpt.description || 'No description'}</p>
+                                    <div style="display: flex; gap: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+                                        <span><i class="fas fa-calendar"></i> Created: ${new Date(gpt.created).toLocaleDateString()}</span>
+                                        <span><i class="fas fa-file"></i> Files: ${fileCount}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <button class="btn btn-outline" onclick="selectGPT('${id}')" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                    <i class="fas fa-check"></i> Select
+                                </button>
+                                <button class="btn btn-outline" onclick="editGPT('${id}')" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn btn-outline" onclick="deleteGPT('${id}')" style="padding: 0.5rem 1rem; font-size: 0.9rem; color: var(--accent-red); border-color: var(--accent-red);">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+                gptList += '</div>';
+            }
+            
+            content.innerHTML = gptList;
+        }
+
+        // File Upload Functionality
+        let selectedFiles = [];
+
+        function updateUploadGPTSelector() {
+            const selector = document.getElementById('uploadGPTSelector');
+            if (!selector) return;
+            
+            selector.innerHTML = '<option value="">Select a GPT to upload data to</option>';
+            for (const [id, gpt] of apiManager.customGPTs) {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = gpt.name;
+                selector.appendChild(option);
+            }
+        }
+
+        function updateTestGPTSelector() {
+            const selector = document.getElementById('testGPTSelector');
+            if (!selector) return;
+            
+            selector.innerHTML = '<option value="">Select GPT to test</option>';
+            for (const [id, gpt] of apiManager.customGPTs) {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = gpt.name;
+                selector.appendChild(option);
+            }
+        }
+
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(event) {
+            event.currentTarget.classList.remove('dragover');
+        }
+
+        function handleFileDrop(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('dragover');
+            const files = Array.from(event.dataTransfer.files);
+            addFilesToList(files);
+        }
+
+        function handleFileSelect(event) {
+            const files = Array.from(event.target.files);
+            addFilesToList(files);
+        }
+
+        function addFilesToList(files) {
+            selectedFiles = [...selectedFiles, ...files];
+            updateFileList();
+            updateUploadButton();
+        }
+
+        function updateFileList() {
+            const fileList = document.getElementById('fileList');
+            const fileItems = document.getElementById('fileItems');
+            
+            if (selectedFiles.length === 0) {
+                fileList.style.display = 'none';
+                return;
+            }
+            
+            fileList.style.display = 'block';
+            fileItems.innerHTML = '';
+            
+            selectedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-file"></i>
+                        <span>${file.name}</span>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">(${(file.size / 1024).toFixed(1)} KB)</span>
+                    </div>
+                    <button class="file-remove" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileItems.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            updateFileList();
+            updateUploadButton();
+        }
+
+        function clearFileList() {
+            selectedFiles = [];
+            updateFileList();
+            updateUploadButton();
+        }
+
+        function updateUploadButton() {
+            const uploadButton = document.getElementById('uploadButton');
+            const gptSelector = document.getElementById('uploadGPTSelector');
+            
+            if (uploadButton && gptSelector) {
+                uploadButton.disabled = selectedFiles.length === 0 || !gptSelector.value;
+            }
+        }
+
+        function uploadFiles() {
+            const gptSelector = document.getElementById('uploadGPTSelector');
+            const gptId = gptSelector.value;
+            
+            if (!gptId || selectedFiles.length === 0) {
+                alert('Please select a GPT and at least one file to upload.');
+                return;
+            }
+            
+            const gpt = apiManager.getCustomGPT(gptId);
+            if (!gpt) {
+                alert('Selected GPT not found.');
+                return;
+            }
+            
+            // Simulate file upload (in a real implementation, you'd upload to a server)
+            const uploadButton = document.getElementById('uploadButton');
+            uploadButton.disabled = true;
+            uploadButton.innerHTML = '<div class="loading-spinner"></div> Uploading...';
+            
+            setTimeout(() => {
+                // Add files to GPT configuration
+                if (!gpt.files) gpt.files = [];
+                selectedFiles.forEach(file => {
+                    gpt.files.push({
+                        name: file.name,
+                        size: file.size,
+                        type: file.type,
+                        uploaded: new Date().toISOString()
+                    });
+                });
+                
+                // Save configuration
+                apiManager.saveConfiguration();
+                
+                // Reset UI
+                clearFileList();
+                uploadButton.disabled = false;
+                uploadButton.innerHTML = '<i class="fas fa-upload"></i> Upload to GPT';
+                
+                alert(`Successfully uploaded ${selectedFiles.length} file(s) to ${gpt.name}!`);
+                selectedFiles = [];
+            }, 2000);
+        }
+
+        // Chat functionality in builder
+        let currentTestGPT = null;
+
+        function selectTestGPT() {
+            const selector = document.getElementById('testGPTSelector');
+            currentTestGPT = selector.value;
+            
+            const messagesContainer = document.getElementById('builderChatMessages');
+            if (currentTestGPT) {
+                const gpt = apiManager.getCustomGPT(currentTestGPT);
+                messagesContainer.innerHTML = `
+                    <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem;">
+                        <p style="margin: 0; color: var(--text-primary);"><strong>Testing: ${gpt.name}</strong></p>
+                        <p style="margin: 0.5rem 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">${gpt.description || 'No description'}</p>
+                    </div>
+                `;
+            } else {
+                messagesContainer.innerHTML = `
+                    <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem;">
+                        <p style="margin: 0; color: var(--text-secondary);">Select a custom GPT to start testing, or create one first.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function handleBuilderChatKey(event) {
+            if (event.key === 'Enter') {
+                sendBuilderMessage();
+            }
+        }
+
+        async function sendBuilderMessage() {
+            const input = document.getElementById('builderChatInput');
+            const message = input.value.trim();
+            
+            if (!message || !currentTestGPT) {
+                if (!currentTestGPT) {
+                    alert('Please select a GPT to test first.');
+                }
+                return;
+            }
+            
+            // Check if API is configured
+            const provider = apiManager.providers[apiManager.currentProvider];
+            if (!provider.apiKey) {
+                const messagesContainer = document.getElementById('builderChatMessages');
+                const errorMsg = document.createElement('div');
+                errorMsg.style.cssText = 'background: rgba(239, 68, 68, 0.15); padding: 1rem; border-radius: 0.5rem; max-width: 80%; border: 1px solid rgba(239, 68, 68, 0.3);';
+                errorMsg.innerHTML = `
+                    <p style="margin: 0; color: var(--accent-red);">
+                        <strong>API Not Configured</strong><br>
+                        Please configure your API key in the API Settings before using the chat functionality.
+                        <br><br>
+                        <button class="btn btn-primary" onclick="openApiSettings()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                            <i class="fas fa-cog"></i> Open API Settings
+                        </button>
+                    </p>
+                `;
+                messagesContainer.appendChild(errorMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                return;
+            }
+            
+            const messagesContainer = document.getElementById('builderChatMessages');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.style.cssText = 'background: rgba(59, 130, 246, 0.15); padding: 1rem; border-radius: 0.5rem; margin-left: auto; max-width: 80%;';
+            userMsg.innerHTML = `<p style="margin: 0; color: var(--text-primary);">${message}</p>`;
+            messagesContainer.appendChild(userMsg);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show typing indicator
+            const typingMsg = document.createElement('div');
+            typingMsg.style.cssText = 'background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem; max-width: 80%;';
+            typingMsg.innerHTML = `
+                <div style="display: flex; gap: 0.25rem;">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            messagesContainer.appendChild(typingMsg);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            try {
+                const response = await apiManager.sendMessage(message, currentTestGPT);
+                messagesContainer.removeChild(typingMsg);
+                
+                // Add AI response
+                const aiMsg = document.createElement("div");
+                aiMsg.style.cssText = "background: var(--bg-tertiary); padding: 1rem; border-radius: 0.5rem; max-width: 80%;";
+                aiMsg.innerHTML = `<p style="margin: 0; color: var(--text-primary);">${response.replace(/\n/g, '<br>')}</p>`;
+                messagesContainer.appendChild(aiMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            } catch (error) {
+                messagesContainer.removeChild(typingMsg);
+                
+                // Add error message
+                const errorMsg = document.createElement("div");
+                errorMsg.style.cssText = "background: rgba(239, 68, 68, 0.15); padding: 1rem; border-radius: 0.5rem; max-width: 80%; border: 1px solid rgba(239, 68, 68, 0.3);";
+                errorMsg.innerHTML = `<p style="margin: 0; color: var(--accent-red);">Error: ${error.message}. Please ensure your API key is configured in the API Settings.</p>`;
+                messagesContainer.appendChild(errorMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        }
+
+        // UI Event Handlers
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendButton');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Disable input and show loading
+            input.disabled = true;
+            sendButton.disabled = true;
+            sendButton.innerHTML = '<div class="loading-spinner"></div>';
+
+            // Add user message to UI
+            addMessageToUI('user', message);
+            input.value = '';
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            try {
+                const response = await chatManager.sendMessage(message);
+                hideTypingIndicator();
+                addMessageToUI('assistant', response);
+            } catch (error) {
+                hideTypingIndicator();
+                addMessageToUI('error', error.message);
+            } finally {
+                // Re-enable input
+                input.disabled = false;
+                sendButton.disabled = false;
+                sendButton.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                input.focus();
+            }
+        }
+
+        function addMessageToUI(role, content) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message' + (role === 'user' ? ' user' : '');
+
+            let iconClass = 'fas fa-robot';
+            let bgClass = '';
+            
+            if (role === 'user') {
+                iconClass = 'fas fa-user';
+            } else if (role === 'error') {
+                iconClass = 'fas fa-exclamation-triangle';
+                bgClass = 'error-message';
+            }
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="${iconClass}"></i>
+                </div>
+                <div class="message-content ${bgClass}">
+                    <p>${content.replace(/\n/g, '<br>')}</p>
+                    <small>Just now</small>
+                </div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function clearChat() {
+            chatManager.clearConversation();
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.innerHTML = `
+                <div class="message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Chat cleared. How can I assist you with your cybersecurity leadership needs?</p>
+                        <small>Just now</small>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Floating Chat Functionality
+        function toggleFloatingChat() {
+            const chat = document.getElementById("floatingChatBox");
+            chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+            
+            // Scroll to bottom when opening
+            if (chat.style.display === "flex") {
+                const messages = document.getElementById("floatMessages");
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        async function sendFloatingMessage() {
+            const input = document.getElementById("floatInput");
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const messages = document.getElementById("floatMessages");
+            
+            // Add user message
+            const userMsg = document.createElement("div");
+            userMsg.className = "msg user";
+            userMsg.textContent = msg;
+            messages.appendChild(userMsg);
+
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            // Show typing indicator
+            const typingIndicator = document.createElement("div");
+            typingIndicator.className = "msg bot";
+            typingIndicator.innerHTML = '<div style="display: flex; gap: 5px;"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+            messages.appendChild(typingIndicator);
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                const response = await chatManager.sendMessage(msg, 'float');
+                messages.removeChild(typingIndicator);
+                
+                const botMsg = document.createElement("div");
+                botMsg.className = "msg bot";
+                botMsg.innerHTML = response.replace(/\n/g, '<br>');
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+            } catch (error) {
+                messages.removeChild(typingIndicator);
+                
+                const errorMsg = document.createElement("div");
+                errorMsg.className = "msg bot";
+                errorMsg.style.background = 'rgba(239, 68, 68, 0.15)';
+                errorMsg.style.color = 'var(--accent-red)';
+                errorMsg.innerHTML = `Error: ${error.message}`;
+                messages.appendChild(errorMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }
+        }
+
+        function handleFloatKey(e) {
+            if (e.key === "Enter") sendFloatingMessage();
+        }
+
+        // API Settings Modal
+        function openApiSettings() {
+            const modal = document.getElementById('apiSettingsModal');
+            const providerSelect = document.getElementById('apiProvider');
+            const keyInput = document.getElementById('apiKey');
+            const modelSelect = document.getElementById('apiModel');
+
+            providerSelect.value = apiManager.currentProvider;
+            keyInput.value = apiManager.providers[apiManager.currentProvider].apiKey || '';
+            
+            updateModelOptions();
+            modelSelect.value = apiManager.currentModel;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeApiSettings() {
+            document.getElementById('apiSettingsModal').style.display = 'none';
+        }
+
+        function updateApiProvider() {
+            const provider = document.getElementById('apiProvider').value;
+            const keyInput = document.getElementById('apiKey');
+            
+            keyInput.value = apiManager.providers[provider].apiKey || '';
+            updateModelOptions();
+        }
+
+        function updateModelOptions() {
+            const provider = document.getElementById('apiProvider').value;
+            const modelSelect = document.getElementById('apiModel');
+            const models = apiManager.providers[provider].models;
+
+            modelSelect.innerHTML = '';
+            models.forEach(model => {
+                const option = document.createElement('option');
+                option.value = model;
+                option.textContent = model;
+                modelSelect.appendChild(option);
+            });
+        }
+
+        function saveApiSettings() {
+            const provider = document.getElementById('apiProvider').value;
+            const apiKey = document.getElementById('apiKey').value;
+            const model = document.getElementById('apiModel').value;
+
+            if (apiKey.trim()) {
+                apiManager.setApiKey(provider, apiKey.trim());
+                apiManager.setProvider(provider);
+                apiManager.setModel(model);
+                
+                closeApiSettings();
+                
+                // Show success message
+                addMessageToUI('assistant', 'API settings saved successfully! You can now start chatting with real AI responses.');
+            } else {
+                alert('Please enter a valid API key.');
+            }
+        }
+
+        function createCustomGPT() {
+            const name = document.getElementById('gptName').value.trim();
+            const description = document.getElementById('gptDescription').value.trim();
+            const instructions = document.getElementById('gptInstructions').value.trim();
+
+            if (!name || !instructions) {
+                alert('Please provide at least a name and instructions for your GPT.');
+                return;
+            }
+
+            const gptId = apiManager.createCustomGPT({
+                name,
+                description,
+                instructions
+            });
+
+            // Show success message
+            alert(`Custom GPT "${name}" created successfully!`);
+            
+            // Switch to manage tab to show the new GPT
+            showManageGPTTab();
+        }
+
+        function selectGPT(gptId) {
+            const selector = document.getElementById('gptSelector');
+            selector.value = gptId;
+            chatManager.switchGPT(gptId);
+            closeCustomGPTModal();
+            
+            const gpt = apiManager.getCustomGPT(gptId);
+            addMessageToUI('assistant', `Switched to custom GPT: ${gpt.name}. How can I assist you?`);
+        }
+
+        function editGPT(gptId) {
+            const gpt = apiManager.getCustomGPT(gptId);
+            if (!gpt) return;
+            
+            // Switch to create tab and populate with existing data
+            showCreateGPTTab();
+            
+            setTimeout(() => {
+                document.getElementById('gptName').value = gpt.name;
+                document.getElementById('gptDescription').value = gpt.description || '';
+                document.getElementById('gptInstructions').value = gpt.instructions || '';
+                
+                // Change the create button to update
+                const createBtn = document.querySelector('#gptTabContent .btn-primary');
+                createBtn.innerHTML = '<i class="fas fa-save"></i> Update GPT';
+                createBtn.onclick = () => updateGPT(gptId);
+            }, 100);
+        }
+
+        function updateGPT(gptId) {
+            const name = document.getElementById('gptName').value.trim();
+            const description = document.getElementById('gptDescription').value.trim();
+            const instructions = document.getElementById('gptInstructions').value.trim();
+
+            if (!name || !instructions) {
+                alert('Please provide at least a name and instructions for your GPT.');
+                return;
+            }
+
+            const gpt = apiManager.getCustomGPT(gptId);
+            if (gpt) {
+                gpt.name = name;
+                gpt.description = description;
+                gpt.instructions = instructions;
+                apiManager.saveConfiguration();
+                apiManager.updateGPTSelector();
+                
+                alert(`Custom GPT "${name}" updated successfully!`);
+                showManageGPTTab();
+            }
+        }
+
+        function deleteGPT(gptId) {
+            if (confirm('Are you sure you want to delete this custom GPT?')) {
+                apiManager.deleteCustomGPT(gptId);
+                showManageGPTTab(); // Refresh the list
+            }
+        }
+
+        // GPT Selector Change Handler
+        document.getElementById('gptSelector').addEventListener('change', function(e) {
+            chatManager.switchGPT(e.target.value);
+            
+            if (e.target.value === 'default') {
+                addMessageToUI('assistant', 'Switched to default AIgilityX CISOs Advisor. How can I help with your cybersecurity leadership needs?');
+            } else {
+                const gpt = apiManager.getCustomGPT(e.target.value);
+                if (gpt) {
+                    addMessageToUI('assistant', `Switched to custom GPT: ${gpt.name}. How can I assist you?`);
+                }
+            }
+        });
+
+        // Initialize UI on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            apiManager.updateStatus();
+            apiManager.updateGPTSelector();
+            chatManager.updateChatHeaders();
+        });
+    </script>
+</body>
+</html>
+
